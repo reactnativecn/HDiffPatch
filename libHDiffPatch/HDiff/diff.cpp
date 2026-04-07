@@ -751,6 +751,10 @@ void create_single_compressed_diff(const TByte* newData,const TByte* newData_end
         hpatch_StreamPos_t oldDataSize=(size_t)(diff.oldData_end-diff.oldData);
         size_t coverCount=_covers.size();
         listener->coverLines(listener,_covers.data(),&coverCount,&newDataSize,&oldDataSize);
+        if (coverCount>_covers.size()){
+            _covers.resize(coverCount);
+            listener->coverLines(listener,_covers.data(),&coverCount,&newDataSize,&oldDataSize);
+        }
         assert(coverCount<=_covers.size());
         diff.covers.resize(coverCount);
         diff.newData_end=diff.newData+newDataSize;
